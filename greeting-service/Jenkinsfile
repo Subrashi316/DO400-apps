@@ -1,26 +1,21 @@
-pipeline{
-    agent{
-        label "nodejs"
-    }
-    stages{
-        stage("Install dependencies"){
-            steps{
-                sh "npm ci"
-            }
-        }
+pipeline {
 
-        stage("Check Style"){
-            steps{
-                sh "npm run lint"
-            }
-        }
+	agent any
 
-        stage("Test"){
-            steps{
-                sh "npm test"
-            }
-        }
+	stages {
+		stage('Deploy') {
+			steps {
 
-        // Add the "Deploy" stage here
-    }
+				sh ''' 
+					oc project urbaeo-deploy-strategies
+					oc start-build greeting-service --follow --wait
+				'''
+
+			}
+		}
+
+	}
+
+
+
 }
