@@ -1,4 +1,4 @@
-peline {
+pipeline {
     agent { node { label 'maven' } }
     environment { APP_NAMESPACE = 'ilxrok-security-scans' }
     stages {
