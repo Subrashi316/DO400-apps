@@ -17,7 +17,13 @@ pipeline {
       }
     }
   }
+  post {
+    always {
+      sendNotifications('finished', 'team@example.com')
+    }
+  }
 }
+
 void sendNotifications(String action, String email){
 	mail to: "${email}",
 		subject: "Pipeline ${action}: ${currentBuild.fullDisplayName}",
